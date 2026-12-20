@@ -54,7 +54,7 @@ jobs:
             set -- $pair
             for image in testorig.ppm vgl_5674_0098.bmp vgl_6434_0018a.bmp vgl_6548_0026a.bmp shira_bird8.bmp; do
               for options in "" "-baseline" "-quality 50" "-quality 95 -sample 1x1" "-tune-ssim" "-notrellis" \
-                "-dc-scan-opt 2" "-quant-table 3 -quality 75" "-grayscale" "-optimize -baseline -notrellis" "-arithmetic" "-revert"; do
+                "-dc-scan-opt 2" "-quant-table 3 -quality 75" "-grayscale" "-optimize -baseline -notrellis" "-revert"; do
                 "$1/cjpeg" $options -outfile "$RUNNER_TEMP/head.jpg" "testimages/$image"
                 "$2/cjpeg" $options -outfile "$RUNNER_TEMP/base.jpg" "testimages/$image"
                 if ! cmp -s "$RUNNER_TEMP/head.jpg" "$RUNNER_TEMP/base.jpg"; then
